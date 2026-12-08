@@ -30,3 +30,9 @@ credentials
 *.key
 
 .DS_Store
+
+# Dados temporarios dos testes locais
+/data/escala_teste/
+/data/processado/
+/revenue_by_category.csv
+/revenue_by_user.csv
