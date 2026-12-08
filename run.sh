@@ -16,6 +16,12 @@ case "$STAGE" in
     wordcount)
         exec python "$SCRIPT_DIR/src/wordcount.py" "$@"
         ;;
+    stream)
+        exec python "$SCRIPT_DIR/src/stream.py" "$@"
+        ;;
+    nosql)
+        exec python "$SCRIPT_DIR/src/nosql.py" "$@"
+        ;;
     *)
         echo "Erro: estágio desconhecido: $STAGE" >&2
         exit 1
