@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 def main():
+    # Argumentos
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", required=True)
     parser.add_argument("--output", required=True)
@@ -36,15 +37,15 @@ def main():
     )
 
     # Escrita
-caminho_saida = Path(args.output)
-caminho_saida.parent.mkdir(parents=True, exist_ok=True)
+    caminho_saida = Path(args.output)
+    caminho_saida.parent.mkdir(parents=True, exist_ok=True)
 
-with open(
-    caminho_saida, "w", encoding="utf-8", newline=""
-) as arquivo:
-    writer = csv.writer(arquivo, lineterminator="\n")
-    writer.writerow(["word", "count"])
-    writer.writerows(resultados)
+    with open(
+        caminho_saida, "w", encoding="utf-8", newline=""
+    ) as arquivo:
+        writer = csv.writer(arquivo, lineterminator="\n")
+        writer.writerow(["word", "count"])
+        writer.writerows(resultados)
 
 
 if __name__ == "__main__":
