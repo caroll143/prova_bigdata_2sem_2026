@@ -94,3 +94,17 @@ Todas as respostas utilizam JSON em UTF-8 com chaves ordenadas. Valores monetár
 ## Limitações
 
 O serviço não possui autenticação e foi desenvolvido para execução local. A atualização dos dados requer a reinicialização do serviço.
+
+Testes de desempenho da API
+No dia 08/12/2026, foram realizados testes de desempenho da API em ambiente local, utilizando Docker, com o objetivo de avaliar o tempo de inicialização do servidor, sua disponibilidade e seu comportamento diante de requisições simultâneas.
+
+O servidor apresentou um tempo de inicialização de 2,94 segundos, e a primeira resposta HTTP 200 foi recebida aproximadamente 3,74 segundos após o início do container. Esse resultado atende ao requisito do projeto de disponibilizar a API em até 30 segundos.
+
+Para avaliar o comportamento da API sob concorrência, foram realizadas 20 requisições utilizando até 10 threads concorrentes. Todas as requisições retornaram o código HTTP 200, sem apresentar falhas, com um tempo total de execução de 1,045 segundos.
+
+Os resultados demonstram que a API apresentou um desempenho satisfatório nas condições testadas. Entretanto, o teste de concorrência foi realizado somente no endpoint /health, que possui baixa complexidade de processamento. Portanto, não é possível garantir o mesmo desempenho em endpoints que realizam consultas ou processamento de dados.
+
+Como melhoria futura, recomenda-se realizar testes com um volume maior de requisições e diferentes endpoints, permitindo uma avaliação mais completa do desempenho e da escalabilidade da aplicação.
+
+Evidência do teste realizado:
+![Teste de desempenho da API](img/teste_desempenho_api.png)

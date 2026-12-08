@@ -69,3 +69,14 @@ Os resultados do processamento em escala serão registrados após a execução d
 ## Conclusão
 
 O processamento local permitiu integrar diferentes técnicas de Big Data e produzir indicadores relacionados ao comportamento dos consumidores, receita, catálogo de produtos e satisfação dos clientes da MercadoFacil.
+
+Análise dos resultados de Machine Learning
+O modelo Decision Tree apresentou uma acurácia de 94,44%, enquanto o modelo de referência (baseline) obteve 88,89%. Dessa forma, foi observada uma melhoria de aproximadamente 5,56 pontos percentuais, indicando um desempenho superior da árvore de decisão no conjunto de teste.
+
+Entretanto, a base de dados apresenta um desequilíbrio entre as classes, contendo 54 registros sem conversão (90%) e apenas 6 registros com conversão (10%). Essa diferença influencia diretamente a avaliação do modelo, pois é possível obter uma acurácia elevada simplesmente classificando a maioria dos registros como não convertidos.
+
+Além disso, considerando que o conjunto de teste possui apenas 18 registros, a melhoria obtida pelo Decision Tree corresponde a uma única previsão correta adicional, passando de 16 para 17 acertos.
+
+Portanto, apesar de o modelo apresentar um resultado superior ao baseline, a acurácia isolada não garante que ele seja capaz de identificar corretamente as conversões. Para uma avaliação mais completa, seria interessante utilizar métricas complementares, como precisão, recall, F1-score e matriz de confusão, além de realizar testes com uma quantidade maior de dados.
+
+Os resultados são promissores, porém devem ser interpretados considerando as limitações da amostra e o desequilíbrio entre as classes.

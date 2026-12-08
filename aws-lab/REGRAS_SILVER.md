@@ -65,3 +65,30 @@ Somente os registros válidos da camada Silver são utilizados para gerar as tab
 - eventos_por_tipo
 
 Essa separação reduz o impacto de dados inválidos nos indicadores de negócio.
+
+Validação local das regras de qualidade e quarentena
+No dia 08/12/2026, foi realizado um teste de validação local utilizando Docker e a biblioteca Pandas, com o objetivo de verificar o funcionamento das regras de qualidade dos dados e do mecanismo de quarentena.
+
+Durante o teste, foram processados 1.005 registros, sendo 1.000 registros válidos encaminhados para a camada Silver e 5 registros inválidos encaminhados para a quarentena.
+Resultado	Quantidade	Percentual
+Registros válidos (Silver)	1.000	99,50%
+Registros inválidos (Quarentena)	5	0,50%
+Total de registros	1.005	100%
+
+Os registros inválidos foram utilizados para verificar diferentes situações de inconsistência nos dados, conforme apresentado na tabela abaixo.
+Regra de validação	Registros rejeitados	Resultado
+Tipo de evento inválido	1	Aprovado
+Preço negativo	1	Aprovado
+Identificador de usuário nulo	1	Aprovado
+Timestamp inválido	1	Aprovado
+Evento duplicado	1	Aprovado
+Total	5	5 de 5 casos aprovados
+
+Os resultados demonstram que todas as inconsistências inseridas para o teste foram identificadas corretamente e encaminhadas para a quarentena. Os registros rejeitados também mantiveram seus valores originais e os respectivos motivos de rejeição, facilitando a identificação e a análise dos problemas encontrados.
+
+Dessa forma, foi possível validar o funcionamento das regras de qualidade, garantindo que, no cenário testado, somente os registros considerados válidos fossem encaminhados para a camada Silver.
+
+É importante destacar que essa validação foi realizada em ambiente local com Docker, utilizando uma quantidade reduzida de dados. Portanto, os resultados comprovam o funcionamento das regras nos casos testados, mas não garantem o mesmo desempenho em grandes volumes de dados na AWS.
+
+Evidência do teste realizado:
+![Teste da quarentena](evidencias/02_teste_quarentena.png)

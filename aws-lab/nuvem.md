@@ -438,6 +438,76 @@ Como a infraestrutura não foi provisionada na AWS,
 não foi possível medir o custo real, o tempo de
 processamento ou o volume final armazenado.
 
+15.1. Estimativa de custos para um cenário de grande volume de dados
+Considerando um possível crescimento do e-commerce MercadoFacil, foi elaborada uma simulação de custos para um cenário em que cada conjunto de dados possui um volume de 1 TB, totalizando 4 TB de armazenamento.
+
+Para os cálculos, foi adotada a conversão de 1 TB equivalente a 1.000 GB e a tarifa ilustrativa de US$ 0,023 por GB armazenado mensalmente no Amazon S3.
+Conjunto de dados	Volume	Custo mensal no S3
+Eventos	1 TB	US$ 23,00
+Produtos	1 TB	US$ 23,00
+Avaliações	1 TB	US$ 23,00
+Features	1 TB	US$ 23,00
+Total	4 TB	US$ 92,00
+
+O custo mensal estimado seria de US$ 92,00, considerando somente o armazenamento dos conjuntos de dados originais. Esse valor não inclui cópias adicionais nas camadas Silver e Gold, requisições, transferência de dados ou outros serviços da AWS.
+Custos de processamento com AWS Glue
+Para o processamento dos dados, foi considerado um cenário hipotético utilizando 10 workers do tipo G.1X, equivalentes a 10 DPUs, durante duas horas de execução, com uma tarifa ilustrativa de US$ 0,44 por DPU/hora.
+
+O cálculo estimado é:
+- Custo por execução: 10 DPUs × 2 horas × US$ 0,44 = US$ 8,80.
+- Frequência de processamento: uma execução diária.
+- Custo mensal: 30 execuções × US$ 8,80 = US$ 264,00.
+Somando os custos estimados de armazenamento no S3 e processamento no Glue, seria obtido um custo mensal parcial de US$ 356,00.
+
+Esse dimensionamento é apenas uma hipótese e não foi validado por testes na AWS. Além disso, seria necessário ajustar o timeout atual de 30 minutos do Glue para permitir uma execução de duas horas.
+15.2. Comparação entre organizações físicas dos dados
+A forma como os dados são armazenados influencia diretamente o desempenho das consultas e os custos de processamento. Para demonstrar essa diferença, foram considerados dois cenários: armazenamento em JSON sem particionamento e armazenamento em Parquet com particionamento.
+
+O formato JSON possui uma estrutura textual, enquanto o Parquet utiliza armazenamento colunar, permitindo que ferramentas como o Amazon Athena realizem a leitura apenas das colunas necessárias. O particionamento também permite reduzir a quantidade de arquivos consultados quando são utilizados filtros adequados.
+
+Considerando uma tarifa ilustrativa de US$ 5,00 por TB consultado no Athena, foi elaborada a seguinte comparação:
+Característica	JSON sem partição	Parquet particionado
+Armazenamento	Textual	Colunar
+Volume hipotético consultado	1 TB	100 GB
+Custo por consulta	US$ 5,00	US$ 0,50
+Custo de 30 consultas	US$ 150,00	US$ 15,00
+
+Custo estimado de 30 consultas
+JSON sem partição
+US$ 150,00
+
+
+Parquet particionado
+US$ 15,00
+
+
+
+
+Economia hipotética90%
+
+Redução estimada de custoUS$ 135,00
+
+
+
+Nesse cenário, a utilização do Parquet particionado proporcionaria uma economia hipotética de 90% nos custos das consultas. Essa redução estaria relacionada à menor quantidade de dados lidos pelo Athena, devido ao armazenamento colunar, à compactação e ao particionamento.
+
+Entretanto, essa economia depende da estrutura dos arquivos, dos filtros utilizados nas consultas e da distribuição dos dados entre as partições.
+15.3. Estratégias para redução de custos
+Com o crescimento do volume de dados, torna-se necessário adotar estratégias que permitam controlar os custos da infraestrutura sem comprometer a qualidade das análises.
+
+Entre as possíveis estratégias, destacam-se:
+- Retenção dos dados Raw por 30 dias: configurar políticas de ciclo de vida no Amazon S3 para excluir ou transferir dados antigos para classes de armazenamento mais econômicas, respeitando as necessidades de recuperação e auditoria.
+- Compactação dos arquivos: utilizar formatos como Parquet com compressão, reduzindo o espaço de armazenamento e o volume de dados processados.
+- Particionamento por data: organizar os eventos de acordo com suas datas, permitindo que as consultas acessem somente os períodos necessários.
+- Redução de consultas desnecessárias: evitar consultas repetitivas, utilizar filtros e selecionar apenas as colunas relevantes, diminuindo o volume de dados lidos pelo Athena.
+- Dimensionamento do Glue: ajustar a quantidade de workers e o tempo de processamento conforme a necessidade real do projeto.
+- Utilização da camada Gold: aproveitar tabelas com informações previamente processadas e agregadas, evitando o processamento repetido dos dados originais.
+Essas estratégias podem contribuir para uma arquitetura mais eficiente, escalável e economicamente sustentável.
+15.4. Limitações da estimativa
+Os valores apresentados nesta seção representam uma simulação de custos para um possível cenário de expansão do projeto. Os preços utilizados não foram verificados em tempo real e os volumes de armazenamento, processamento e consulta foram definidos como hipóteses para fins de análise.
+
+Portanto, os números apresentados não correspondem a resultados medidos na AWS. A comparação prática de desempenho entre JSON sem particionamento e Parquet particionado permanece pendente, sendo necessária a realização de testes futuros para validar os tempos de execução, o volume efetivamente consultado e os custos reais da infraestrutura.
+
 ## 16. Remoção da infraestrutura
 
 Após a conclusão dos testes e a coleta das evidências,
