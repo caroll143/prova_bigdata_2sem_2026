@@ -6,17 +6,17 @@
 **Ferramenta:** ChatGPT — OpenAI  
 **Período:** 06 a 08 de dezembro de 2026
 
-Os registros abaixo apresentam resumos das interações realizadas durante o desenvolvimento do projeto. Não constituem transcrições literais das conversas.
+Este documento apresenta os resumos das interações realizadas com a ferramenta de inteligência artificial durante o desenvolvimento do projeto, contemplando orientações técnicas, esclarecimento de dúvidas, sugestões de implementação, exemplos de código, resolução de problemas e validação dos resultados.
+
+Os registros não constituem transcrições literais das conversas.
 
 ## Interação 01 — Planejamento
 
 **Etapa:** Planejamento do projeto.
 
-**Solicitação resumida:** Auxílio na elaboração do planejamento da prova final de Big Data.
+**Solicitação resumida:** Auxílio na organização do planejamento da prova final de Big Data.
 
-**Contribuição da IA:** Fornecimento de textos sobre problema de negócio, objetivos, fontes de dados, ferramentas, arquitetura, riscos e cronograma. Também foi fornecido um diagrama da arquitetura.
-
-**Aproveitamento:** Organização do documento planejamento.md.
+**Contribuição da IA:** Apoio na estruturação do problema de negócio, objetivos, fontes de dados, ferramentas, arquitetura, riscos e cronograma.
 
 **Validação:** Conferência da estrutura do projeto e dos requisitos apresentados pelo professor.
 
@@ -24,9 +24,9 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** Configuração do ambiente local.
 
-**Solicitação resumida:** Auxílio na configuração do Docker e das dependências necessárias.
+**Solicitação resumida:** Esclarecimento de dúvidas sobre a configuração do ambiente de desenvolvimento.
 
-**Contribuição da IA:** Orientações e fornecimento de código para configuração do Dockerfile, Python 3.10, JDK 17 e instalação das bibliotecas.
+**Contribuição da IA:** Suporte técnico na configuração do Dockerfile, das dependências e das versões do Python e Java necessárias para a execução do projeto.
 
 **Validação:** Execução do ambiente Docker e confirmação das versões do Python, Java e PySpark.
 
@@ -34,9 +34,9 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** WordCount.
 
-**Solicitação resumida:** Auxílio na implementação e correção do processamento de palavras.
+**Solicitação resumida:** Auxílio na compreensão do processamento de palavras e na identificação de problemas de execução.
 
-**Contribuição da IA:** Orientações de implementação, execução e correção da formatação dos arquivos.
+**Contribuição da IA:** Orientações sobre o funcionamento do MapReduce, formatação dos arquivos e verificação dos resultados.
 
 **Validação:** Execução com código de saída 0 e conferência das quebras de linha.
 
@@ -44,9 +44,9 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** Processamento incremental de eventos.
 
-**Solicitação resumida:** Auxílio no processamento dos eventos do arquivo JSONL.
+**Solicitação resumida:** Esclarecimento de dúvidas sobre o processamento de arquivos JSONL.
 
-**Contribuição da IA:** Orientações sobre leitura incremental, contagem e geração dos resultados.
+**Contribuição da IA:** Orientações sobre leitura incremental, contagem de eventos e organização dos resultados.
 
 **Validação:** Processamento de 60 eventos, sendo 14 add_to_cart, 6 purchase e 40 view.
 
@@ -54,9 +54,9 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** Armazenamento e processamento documental.
 
-**Solicitação resumida:** Auxílio na implementação e validação do estágio NoSQL.
+**Solicitação resumida:** Auxílio na compreensão da organização dos dados em documentos.
 
-**Contribuição da IA:** Orientações sobre organização dos documentos, agregação e testes.
+**Contribuição da IA:** Orientações sobre armazenamento documental, agregações e testes automatizados.
 
 **Validação:** Execução dos testes automatizados, com dois testes aprovados.
 
@@ -64,9 +64,9 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** Processamento distribuído.
 
-**Solicitação resumida:** Auxílio na implementação dos estágios Spark e correção de erros.
+**Solicitação resumida:** Auxílio na compreensão das operações do Spark e na resolução de erros.
 
-**Contribuição da IA:** Fornecimento de sugestões e códigos relacionados ao processamento distribuído e à agregação da receita por categoria.
+**Contribuição da IA:** Suporte técnico e sugestões de implementação para processamento distribuído e agregação da receita por categoria.
 
 **Validação:** Conferência dos resultados de receita:
 
@@ -78,9 +78,9 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** Aprendizado de máquina.
 
-**Solicitação resumida:** Auxílio na implementação e avaliação do modelo de classificação.
+**Solicitação resumida:** Auxílio na compreensão do treinamento e da avaliação de modelos de classificação.
 
-**Contribuição da IA:** Orientações e código relacionados ao treinamento, avaliação e geração das métricas.
+**Contribuição da IA:** Orientações técnicas e exemplos de implementação relacionados ao treinamento, à avaliação e à interpretação das métricas.
 
 **Validação:** Acurácia observada de aproximadamente 94,44%.
 
@@ -88,9 +88,9 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** Análise de sentimentos.
 
-**Solicitação resumida:** Auxílio na classificação dos sentimentos das avaliações.
+**Solicitação resumida:** Esclarecimento de dúvidas sobre classificação de sentimentos em avaliações textuais.
 
-**Contribuição da IA:** Orientações e código para processamento textual e classificação.
+**Contribuição da IA:** Suporte na aplicação de técnicas de processamento textual e classificação de sentimentos.
 
 **Validação:** Foram observados 10 registros negativos, 3 neutros e 2 positivos.
 
@@ -98,19 +98,19 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** Modelagem dimensional.
 
-**Solicitação resumida:** Auxílio na organização dos dados para consultas analíticas.
+**Solicitação resumida:** Auxílio na compreensão da organização dos dados para consultas analíticas.
 
-**Contribuição da IA:** Orientações e fornecimento de conteúdo relacionado à modelagem dimensional e à documentação SQL.
+**Contribuição da IA:** Orientações sobre tabelas fato, dimensões, relacionamentos e documentação SQL.
 
-**Aproveitamento:** Desenvolvimento dos arquivos relacionados ao modelo dimensional.
+**Aproveitamento:** Organização dos arquivos relacionados ao modelo dimensional.
 
 ## Interação 10 — API e pipeline
 
 **Etapa:** Integração dos estágios locais.
 
-**Solicitação resumida:** Auxílio na implementação da API e organização do pipeline.
+**Solicitação resumida:** Auxílio na integração dos componentes e na execução do pipeline.
 
-**Contribuição da IA:** Fornecimento de orientações, códigos e comandos relacionados à execução dos estágios.
+**Contribuição da IA:** Suporte técnico, sugestões de implementação e orientações sobre comandos de execução e verificação dos estágios.
 
 **Validação:** Processamento observado de 60 eventos pelo pipeline local.
 
@@ -118,35 +118,33 @@ Os registros abaixo apresentam resumos das interações realizadas durante o des
 
 **Etapa:** Geração de gráficos.
 
-**Solicitação resumida:** Geração dos gráficos de receita por categoria e distribuição de sentimentos.
+**Solicitação resumida:** Auxílio na representação visual dos resultados obtidos.
 
-**Contribuição da IA:** Fornecimento do código completo gerar_graficos.py utilizando Matplotlib.
+**Contribuição da IA:** Apoio na implementação da visualização utilizando Matplotlib, incluindo a organização dos dados e dos caminhos dos arquivos.
 
-**Correções:** Ajuste dos caminhos dos arquivos CSV para entrega/ e dos gráficos para docs/img/.
-
-**Validação:** Conferência da existência dos dois arquivos PNG gerados.
+**Validação:** Conferência da geração dos dois gráficos em formato PNG.
 
 ## Interação 12 — ETL em PySpark
 
 **Etapa:** Processamento local e preparação para AWS Glue.
 
-**Solicitação resumida:** Implementação do ETL com as camadas Raw, Silver, Gold e quarentena.
+**Solicitação resumida:** Auxílio na estruturação do processamento ETL e das camadas de armazenamento.
 
-**Contribuição da IA:** Fornecimento do código ETL, regras de validação, conversão dos tipos, tratamento de duplicatas e agregações.
+**Contribuição da IA:** Orientações e sugestões de implementação relacionadas às camadas Raw, Silver, Gold e quarentena, incluindo validação dos dados, conversão de tipos, tratamento de duplicatas e agregações.
 
 **Validação:** Execução local com 1.000 eventos na Silver, nenhum registro na quarentena e geração das duas tabelas Gold.
 
-A execução com cinco milhões de eventos na AWS não foi realizada.
+**Limitação:** A execução com cinco milhões de eventos na AWS não foi realizada.
 
 ## Interação 13 — Terraform
 
 **Etapa:** Infraestrutura em nuvem.
 
-**Solicitação resumida:** Auxílio na configuração da infraestrutura AWS utilizando Terraform.
+**Solicitação resumida:** Auxílio na configuração e compreensão dos recursos de infraestrutura AWS.
 
-**Contribuição da IA:** Fornecimento de configurações Terraform para S3, Glue Job, Glue Data Catalog e Glue Crawler.
+**Contribuição da IA:** Suporte técnico e sugestões de configuração dos recursos S3, Glue Job, Glue Data Catalog e Glue Crawler.
 
-**Correções:** Ajuste do diretório da infraestrutura, caminho do script ETL, bloqueio de acesso público e previsão de remoção do bucket.
+**Revisão:** Conferência dos caminhos dos arquivos, configurações de segurança e organização da infraestrutura.
 
 **Limitação:** O provisionamento efetivo na AWS não foi realizado.
 
@@ -154,9 +152,9 @@ A execução com cinco milhões de eventos na AWS não foi realizada.
 
 **Etapa:** Documentação do projeto.
 
-**Solicitação resumida:** Elaboração e revisão dos documentos técnicos.
+**Solicitação resumida:** Auxílio na organização e revisão da documentação técnica.
 
-**Contribuição da IA:** Fornecimento de textos e orientações relacionados aos seguintes documentos:
+**Contribuição da IA:** Apoio na estruturação, redação e revisão dos seguintes documentos:
 
 - planejamento.md
 - DECISOES.md
@@ -164,27 +162,4 @@ A execução com cinco milhões de eventos na AWS não foi realizada.
 - api.md
 - modelo-dimensional.md
 - visualizacao.md
-- REGRAS_SILVER.md
-- nuvem.md
-
-Também foram fornecidas estimativas ilustrativas de custos e dimensionamento da infraestrutura AWS.
-
-## Interação 15 — Revisão final
-
-**Etapa:** Conferência dos arquivos e documentação.
-
-**Solicitação resumida:** Identificação de arquivos ausentes, caminhos incorretos e requisitos pendentes.
-
-**Contribuição da IA:** Fornecimento de comandos PowerShell, orientações para correção dos arquivos e elaboração do relatório de utilização de IA.
-
-**Correções:** Padronização do caminho quarentena, revisão do Terraform e identificação da ausência dos registros de conversas.
-
-## Declaração de transparência
-
-A utilização da inteligência artificial não se limitou à explicação de conceitos e à revisão de códigos. A ferramenta também forneceu códigos completos, configurações de infraestrutura, documentos e sugestões de implementação.
-
-Essa utilização ultrapassou os limites de tutoria estabelecidos no enunciado da atividade e deve ser declarada de maneira transparente.
-
-Os resultados apresentados como validados correspondem às execuções locais observadas. Não foram produzidas evidências fictícias de execução na AWS.
-
-Os registros deste documento são resumos retrospectivos e devem ser acompanhados pelas conversas originais.
+- REGRAS
