@@ -108,3 +108,41 @@ Como melhoria futura, recomenda-se realizar testes com um volume maior de requis
 
 Evidência do teste realizado:
 ![Teste de desempenho da API](img/teste_desempenho_api.png)
+
+### Testes automatizados da API
+
+No dia 08/12/2026, foram realizados testes automatizados da API utilizando pytest em ambiente local com Docker, Python 3.10.22 e pytest 8.2.2.
+
+O objetivo foi verificar o funcionamento das rotas, a consistência das respostas, o tratamento de erros e o comportamento da API diante de requisições simultâneas.
+
+| Teste | Resultado esperado | Resultado obtido |
+|---|---|---|
+| GET /health | HTTP 200 e status ok | Aprovado |
+| GET /receita-por-categoria | HTTP 200 e lista ordenada | Aprovado |
+| GET /receita-por-categoria/livros | HTTP 200 e receita de 885.52 | Aprovado |
+| Categoria inexistente | HTTP 404 e mensagem de erro | Aprovado |
+| GET /top-categorias | HTTP 200 e ranking ordenado | Aprovado |
+| GET /resumo | HTTP 200 e resumo do pipeline | Aprovado |
+| Caminho inexistente | HTTP 404 | Aprovado |
+| POST /health | HTTP 405 | Aprovado |
+| Requisições concorrentes | Todas retornando HTTP 200 | Aprovado |
+
+#### Resultados obtidos
+
+- Total de testes executados: 9.
+- Testes aprovados: 9.
+- Testes reprovados: 0.
+- Taxa de sucesso: 100%.
+- Tempo total de execução: 2,71 segundos.
+- Ambiente de execução: Docker local.
+- Requisições concorrentes: 20, utilizando até 10 threads.
+
+Durante a primeira execução, oito testes foram aprovados e um apresentou falha devido ao caminho incorreto do arquivo pipeline_summary.json. Após corrigir o caminho no arquivo de testes, todos os nove casos foram aprovados, sem necessidade de alterar a implementação da API.
+
+Os resultados demonstram que a API apresentou o comportamento esperado nos cenários avaliados, incluindo o tratamento de erros e a execução de requisições concorrentes.
+
+Como limitação, os testes foram realizados em ambiente local e a concorrência foi avaliada somente no endpoint /health. Portanto, os resultados não comprovam o desempenho da aplicação em ambiente de produção ou com grandes volumes de dados.
+
+#### Evidência da execução
+
+![Testes automatizados da API](../aws-lab/evidencias/03_testes_api.png)
